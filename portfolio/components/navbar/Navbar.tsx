@@ -54,7 +54,7 @@ export default function Navbar() {
           {/* Mobile Button */}
           <button
             onClick={() => setOpen(true)}
-            className="md:hidden text-white text-lg"
+            className="md:hidden text-white text-xl"
             aria-label="Open menu"
           >
             ☰
@@ -62,42 +62,46 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
-      {/* ===== Mobile Menu ===== */}
+      {/* ===== Rayo-style Mobile Menu ===== */}
       <AnimatePresence>
         {open && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+          <motion.div
+            className="fixed inset-0 z-[100] bg-black text-white"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            {/* Close button */}
+            <button
               onClick={() => setOpen(false)}
-            />
-
-            {/* Menu Panel */}
-            <motion.div
-              className="fixed top-20 left-1/2 z-50 w-[90%] max-w-sm 
-              -translate-x-1/2 rounded-2xl border border-white/10 
-              bg-black/80 backdrop-blur-md p-6"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
+              className="absolute top-6 right-6 text-2xl"
             >
-              <div className="flex flex-col gap-4 text-center">
-                {links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="text-slate-300 hover:text-white transition"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
+              ✕
+            </button>
+
+            {/* Menu Items */}
+            <motion.div
+              className="h-full flex flex-col items-center justify-center gap-8"
+              initial={{ y: 40 }}
+              animate={{ y: 0 }}
+              exit={{ y: 40 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+            >
+              {links.map((link, i) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 + i * 0.08 }}
+                  className="text-3xl font-medium tracking-wide"
+                >
+                  {link.label}
+                </motion.a>
+              ))}
             </motion.div>
-          </>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

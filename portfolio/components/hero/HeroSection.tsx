@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-
+import FloatingTech from "./FloatingTech";
 export default function HeroSection() {
   return (
     <section id="hero" className="relative min-h-screen overflow-hidden flex items-center justify-center">
@@ -19,31 +19,50 @@ export default function HeroSection() {
         }}
         style={{ backgroundSize: "200% 200%" }}
       />
+{/* ===== Abstract Motion Background ===== */}
+<div className="absolute inset-0 overflow-hidden">
+  {/* Soft moving light */}
+  <motion.div
+    className="absolute top-1/3 left-1/4 h-[500px] w-[500px]
+    rounded-full bg-indigo-500/10 blur-[120px]"
+    animate={{
+      x: [0, 120, -60, 0],
+      y: [0, -80, 60, 0],
+    }}
+    transition={{
+      duration: 40,
+      repeat: Infinity,
+      ease: "linear",
+    }}
+  />
 
-      {/* ===== Subtle Grid Overlay ===== */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* ===== Floating Abstract Orbs ===== */}
-      <motion.div
-        className="absolute -top-40 -left-40 h-[420px] w-[420px] 
-        rounded-full bg-indigo-500/10 blur-3xl"
-        animate={{ x: [0, 120, 0], y: [0, 80, 0] }}
-        transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
-      />
-
-      <motion.div
-        className="absolute bottom-0 right-0 h-[360px] w-[360px] 
-        rounded-full bg-blue-500/10 blur-3xl"
-        animate={{ x: [0, -100, 0], y: [0, -60, 0] }}
-        transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-      />
+  {/* Secondary ambient light */}
+  <motion.div
+    className="absolute bottom-1/4 right-1/4 h-[420px] w-[420px]
+    rounded-full bg-blue-500/10 blur-[140px]"
+    animate={{
+      x: [0, -100, 60, 0],
+      y: [0, 80, -40, 0],
+    }}
+    transition={{
+      duration: 45,
+      repeat: Infinity,
+      ease: "linear",
+    }}
+  />
+<FloatingTech />
+  {/* Demon red edge glow */}
+  <motion.div
+    className="absolute top-1/2 -right-40 h-[300px] w-[300px]
+    rounded-full bg-red-600/10 blur-[160px]"
+    animate={{ y: [0, 80, 0] }}
+    transition={{
+      duration: 55,
+      repeat: Infinity,
+      ease: "linear",
+    }}
+  />
+</div>
 
       {/* ===== Demon Red Accent ===== */}
       <motion.div
@@ -106,6 +125,7 @@ export default function HeroSection() {
           </a>
         </div>
       </motion.div>
+  
 
       {/* ===== Scroll Indicator ===== */}
       <motion.div

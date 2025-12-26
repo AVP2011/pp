@@ -2,26 +2,40 @@ export type Project = {
   title: string;
   description: string;
   tech: string[];
-  github: string;
+  status?: string;
+  github?: string;
   live?: string;
   featured?: boolean;
 };
 
 export const projects: Project[] = [
+ {
+    title: "Shree Insulations",
+    featured: true,
+    status: "Ongoing",
+    description:
+      "Real-world client business website currently under development. Building a modern, responsive frontend and a scalable backend with secure authentication and well-structured REST APIs.",
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Spring Boot",
+      "REST APIs",
+      "JWT",
+      "PostgreSQL",
+      "Flyway",
+    ],
+    // github omitted intentionally (private repo)
+    // live omitted intentionally (not deployed yet)
+  },
+
+
   {
     title: "TalentHub",
     description:
       "Job and course discovery platform featuring filtering, profile management, and secure authentication.",
     tech: ["React", "TypeScript", "TailwindCSS", "Supabase"],
     github: "https://github.com/Aryan201105/talent-path-connect-hub",
-    featured: true,
-  },
-  {
-    title: "SkillVerse",
-    description:
-      "Smart learning and placement platform with job matching, resume uploads, and application tracking.",
-    tech: ["React", "TailwindCSS", "Spring Boot"],
-    github: "",
     featured: true,
   },
   {
