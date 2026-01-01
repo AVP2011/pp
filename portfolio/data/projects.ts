@@ -34,7 +34,7 @@ export const projects: Project[] = [
     title: "TalentHub",
     description:
       "Job and course discovery platform featuring filtering, profile management, and secure authentication.",
-    tech: ["React", "TypeScript", "TailwindCSS", "Supabase"],
+    tech: ["React", "TypeScript", "TailwindCSS", "Supabase", "REST APIs", "JS", "Tailwind CSS"],
     github: "https://github.com/Aryan201105/talent-path-connect-hub",
     featured: true,
   },
@@ -42,16 +42,18 @@ export const projects: Project[] = [
     title: "BrokaZero",
     description:
       "Personal finance tracker with interactive dashboards and category-based insights.",
-    tech: ["React", "FastAPI", "PostgreSQL"],
+    tech: ["React", "FastAPI", "PostgreSQL", "Docker"],
     github: "https://github.com/AVP2011/BrokaZero",
     featured: true,
   },
   {
-    title: "InternArena",
+    title: "InternArea",
     description:
       "Internship browsing platform inspired by Internshala with a responsive UI.",
-    tech: ["HTML", "CSS", "JavaScript"],
+    tech: ["HTML", "CSS", "JavaScript","Mern Stack","MongoDB","Firebase Auth"],
     github: "https://github.com/AVP2011/Internshala_C",
+    live: "https://internshala-c-pihq.vercel.app/",
+    featured: true,
   },
   {
     title: "CHUB",

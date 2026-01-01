@@ -7,6 +7,7 @@ import Certifications from "@/components/sections/Certifications";
 import GitHubStats from "@/components/sections/GitHubStats";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
+ 
 
 
 export default function Home() {

@@ -1,81 +1,138 @@
 "use client";
 
 import { motion } from "motion/react";
-import Image from "next/image";
 import FloatingLogos from "@/components/visuals/FloatingLogos";
+import { useEffect, useState } from "react";
+
+/* ===== FIXED Typewriter (Hero-style, multi-line) ===== */
+function TypewriterFocus({ lines }: { lines: string[] }) {
+  const [lineIndex, setLineIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [phase, setPhase] = useState<"typing" | "pause" | "deleting">("typing");
+
+  useEffect(() => {
+    const current = lines[lineIndex];
+
+    if (phase === "typing") {
+      if (text.length < current.length) {
+        const t = setTimeout(() => {
+          setText(current.slice(0, text.length + 1));
+        }, 60);
+        return () => clearTimeout(t);
+      }
+      const t = setTimeout(() => {
+        setPhase("pause");
+      }, 0);
+      return () => clearTimeout(t);
+    }
+
+    if (phase === "pause") {
+      const t = setTimeout(() => {
+        setPhase("deleting");
+      }, 1200);
+      return () => clearTimeout(t);
+    }
+
+    if (phase === "deleting") {
+      if (text.length > 0) {
+        const t = setTimeout(() => {
+          // ✅ FIX: delete based on current text
+          setText(text.slice(0, text.length - 1));
+        }, 40);
+        return () => clearTimeout(t);
+      }
+      // move to next line ONLY after full delete
+      const t = setTimeout(() => {
+        setLineIndex((i) => (i + 1) % lines.length);
+        setPhase("typing");
+      }, 0);
+      return () => clearTimeout(t);
+    }
+  }, [text, phase, lineIndex, lines]);
+
+  return (
+    <p className="text-slate-400 text-base md:text-lg min-h-[1.75em]">
+      {text}
+      <span className="ml-1 inline-block h-5 w-[2px] bg-slate-400 animate-pulse" />
+    </p>
+  );
+}
 
 export default function GitHubStats() {
   return (
-    <section id="github" className="relative py-24 px-6 bg-black text-white">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
+    <section id="github" className="relative bg-black text-white py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        {/* ===== Header ===== */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
+          className="mb-16 text-center"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">GitHub Activity</h2>
-          <p className="mt-3 text-slate-400">
-            A snapshot of my open-source work and coding consistency.
-          </p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            What I Enjoy Building
+          </h2>
+
+          <TypewriterFocus
+            lines={[
+              "Modern frontend experiences with attention to detail.",
+              "Clean UI with motion, performance, and usability in mind.",
+              "Full-stack foundations built through real projects.",
+              "Learning by shipping, iterating, and refining products."
+            ]}
+          />
         </motion.div>
-{/* Stats Grid */}
-<div className="grid gap-10 md:grid-cols-2 items-center">
-  <FloatingLogos />
 
-  {/* <motion.div
-    initial={{ opacity: 0, y: 16 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5 }}
-    className="relative rounded-2xl border border-white/20
-    bg-gradient-to-br from-white/5 via-white/10 to-transparent
-    p-5 overflow-hidden"
-  >
-    {/* <Image
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=AVP2011&layout=compact&theme=transparent&hide_border=true"
-      alt="Top Languages"
-      width={500}
-      height={200}
-      unoptimized
-    /> */}
-  {/* </motion.div> */} 
+        {/* ===== Main Grid ===== */}
+        <div className="grid gap-12 grid-cols-1 md:grid-cols-2 items-start">
+          {/* Floating Logos */}
+          <div className="order-1 md:order-none">
+            <FloatingLogos />
+          </div>
 
-  {/* Right: Top Languages Card */}
-  <motion.div
-    initial={{ opacity: 0, y: 16 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5 }}
-    className="rounded-2xl border border-white/10 bg-white/5 p-4
-    flex justify-center"
-  >
-    <Image
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=AVP2011&layout=compact&theme=transparent&hide_border=true"
-      alt="Top Languages"
-      width={500}
-      height={200}
-      unoptimized
-    />
-  </motion.div>
-          {/* Contributions Card */}
-  {/* <motion.div
-    initial={{ opacity: 0, y: 16 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, delay: 0.1 }}
-    className="rounded-2xl border border-white/10 bg-white/5 p-4 flex justify-center overflow-x-auto"
-  >
-    <Image
-      src="https://ghchart.rshah.org/AVP2011"
-      alt="GitHub contribution graph"
-      width={900}
-      height={160}
-      unoptimized
-    />
-  </motion.div> */}
+          {/* ===== Focus Cards ===== */}
+          <div className="order-2 grid gap-6 grid-cols-1 sm:grid-cols-2">
+            {[
+              {
+                title: "Frontend Engineering",
+                desc: "Building responsive, accessible interfaces using React, Next.js, and Tailwind CSS.",
+              },
+              {
+                title: "UI Motion & Polish",
+                desc: "Smooth animations, micro-interactions, and refined user experiences.",
+              },
+              {
+                title: "Full-Stack Foundations",
+                desc: "REST APIs, JWT authentication, and database-backed applications.",
+              },
+              {
+                title: "Learning by Building",
+                desc: "I prefer hands-on projects over tutorials and learn by shipping features.",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                tabIndex={0}
+                className="
+                  group rounded-xl border border-white/10 bg-white/5 p-5
+                  transition-all duration-300
+                  hover:-translate-y-1 hover:border-white/20
+                  hover:bg-white/10 hover:shadow-[0_10px_40px_rgba(99,102,241,0.15)]
+                  focus-visible:outline-none focus-visible:ring-2
+                  focus-visible:ring-indigo-400/60
+                  active:scale-[0.98]
+                "
+              >
+                <h3 className="font-semibold text-lg mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

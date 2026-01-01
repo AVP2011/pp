@@ -2,93 +2,83 @@
 
 import { motion } from "motion/react";
 import FloatingTech from "./FloatingTech";
+import TypewriterText from "./TypewriterText";
+
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative min-h-screen overflow-hidden flex items-center justify-center">
-      {/* ===== Animated Gradient Background ===== */}
+    <section
+      id="hero"
+      className="relative min-h-screen overflow-hidden flex items-center justify-center"
+    >
+      {/* ===== Base Animated Gradient ===== */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-br 
+        className="absolute inset-0 bg-gradient-to-br
         from-slate-950 via-black to-indigo-950"
         animate={{
           backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
         }}
         transition={{
-          duration: 25,
+          duration: 30,
           repeat: Infinity,
           ease: "linear",
         }}
         style={{ backgroundSize: "200% 200%" }}
       />
-{/* ===== Abstract Motion Background ===== */}
-<div className="absolute inset-0 overflow-hidden">
-  {/* Soft moving light */}
-  <motion.div
-    className="absolute top-1/3 left-1/4 h-[500px] w-[500px]
-    rounded-full bg-indigo-500/10 blur-[120px]"
-    animate={{
-      x: [0, 120, -60, 0],
-      y: [0, -80, 60, 0],
-    }}
-    transition={{
-      duration: 40,
-      repeat: Infinity,
-      ease: "linear",
-    }}
-  />
 
-  {/* Secondary ambient light */}
-  <motion.div
-    className="absolute bottom-1/4 right-1/4 h-[420px] w-[420px]
-    rounded-full bg-blue-500/10 blur-[140px]"
-    animate={{
-      x: [0, -100, 60, 0],
-      y: [0, 80, -40, 0],
-    }}
-    transition={{
-      duration: 45,
-      repeat: Infinity,
-      ease: "linear",
-    }}
-  />
-<FloatingTech />
-  {/* Demon red edge glow */}
-  <motion.div
-    className="absolute top-1/2 -right-40 h-[300px] w-[300px]
-    rounded-full bg-red-600/10 blur-[160px]"
-    animate={{ y: [0, 80, 0] }}
-    transition={{
-      duration: 55,
-      repeat: Infinity,
-      ease: "linear",
-    }}
-  />
-</div>
+      {/* ===== Abstract Orbital Motion (Rayo-style) ===== */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Primary ambient orb */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 h-[520px] w-[520px]
+          rounded-full bg-indigo-500/10 blur-[160px]"
+          animate={{ rotate: 360 }}
+          transition={{
+            duration: 120,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
 
-      {/* ===== Demon Red Accent ===== */}
-      <motion.div
-        className="absolute top-1/4 -right-32 h-[300px] w-[300px] 
-        rounded-full bg-red-600/10 blur-[140px]"
-        animate={{ y: [0, 60, 0] }}
-        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-      />
+        {/* Secondary ambient orb */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 h-[420px] w-[420px]
+          rounded-full bg-blue-500/10 blur-[150px]"
+          animate={{ rotate: -360 }}
+          transition={{
+            duration: 160,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
 
-      {/* ===== Grain Overlay ===== */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{ backgroundImage: "url('/images/noise.png')" }}
-      />
+        {/* Demon red edge light */}
+        <motion.div
+          className="absolute top-1/3 -right-48 h-[320px] w-[320px]
+          rounded-full bg-red-600/10 blur-[180px]"
+          animate={{ y: [0, 120, 0] }}
+          transition={{
+            duration: 90,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+      </div>
+
+      {/* ===== Floating Tech Logos (Correct style & size) ===== */}
+      <FloatingTech />
 
       {/* ===== Content ===== */}
       <motion.div
         className="relative z-10 max-w-4xl px-6 text-center"
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
         {/* Role Badge */}
         <div
           className="mb-6 inline-flex items-center gap-2 px-4 py-1.5
-        rounded-full border border-white/15 bg-white/5 text-sm text-slate-200"
+          rounded-full border border-white/15 bg-white/5
+          text-sm text-slate-200"
         >
           <span className="h-2 w-2 rounded-full bg-green-400" />
           Frontend Developer
@@ -98,10 +88,8 @@ export default function HeroSection() {
           Aryan Vinay Pandey
         </h1>
 
-        <p className="mt-6 text-lg text-slate-300 max-w-2xl mx-auto">
-          I build modern, performant, and visually polished web experiences with
-          a strong focus on motion, detail, and usability.
-        </p>
+       <TypewriterText />
+
 
         {/* CTA */}
         <div className="mt-10 flex justify-center gap-4">
@@ -115,7 +103,7 @@ export default function HeroSection() {
           </a>
 
           <a
-            href="/resume/aryan_resume.pdf"
+            href="/resume/Aryan_Pandey_Resume.pdf"
             target="_blank"
             data-cursor="hover"
             className="px-7 py-3 rounded-xl border border-white/20 text-white
@@ -125,7 +113,6 @@ export default function HeroSection() {
           </a>
         </div>
       </motion.div>
-  
 
       {/* ===== Scroll Indicator ===== */}
       <motion.div

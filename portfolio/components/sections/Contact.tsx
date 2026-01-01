@@ -1,18 +1,20 @@
 "use client";
 
 import { motion } from "motion/react";
-import Image from "next/image";
+ 
 
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="relative h-[90vh] flex items-center justify-center overflow-hidden"
-    >
+    <div
+  id="contact"
+  className="relative h-screen w-full
+  flex items-center justify-center overflow-hidden"
+>
+
       {/* ===== Video Background ===== */}
       <video
         className="absolute inset-0 h-full w-full object-cover"
-        src="/videos/BMW.mp4"
+        src="/videos/bg2.mp4"
         autoPlay
         loop
         muted
@@ -76,6 +78,6 @@ export default function Contact() {
           </a>
         </div>
       </motion.div>
-    </section>
+    </div>
   );
 }
