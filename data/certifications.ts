@@ -1,9 +1,23 @@
+import { i } from "motion/react-client";
+
 export const certifications = [
+   {
+    title: "HACK4DEHLI - Hackathon Finalist",
+    issuer: "NSUT and Delhi Government",
+    year: "JAN 2026",
+    link: "https://unstop.com/certificate-preview/c59dfd2b-6125-49b1-baf9-4a03e9f7ba46"
+  },
   {
     title: "Smart India Hackathon (SIH) – Hackathon Participation",
     issuer: "Government of India",
     year: "SEP 2025",
     link: "https://drive.google.com/file/d/1B1-wZNKnF84WZMRUdaXrPvJ6KrY_sdrC/view",
+  },
+  {
+    title: "Adobe hackathon – Hackathon Participation",
+    issuer: "Adobe",
+    year: "AUG 2025",
+    link: "https://unstop.com/certificate-preview/6bec692c-3dea-4b3c-97bf-4b4f3a46c4e1",
   },
   {
     title: "AWS Solutions Architecture – Job Simulation",
@@ -29,10 +43,5 @@ export const certifications = [
     year: "OCT-2025",
     link: "https://www.nullclass.com/certificates/691c62fe6755928b4e0d8544",
   },
-  {
-    title: "Web Development Training Program",
-    issuer: "NULLCLASS",
-    year: "OCT-NOV 2025",
-    link: "https://www.nullclass.com/certificates/68e54d8c9733876ebf8d5537",
-  },
+   
 ];

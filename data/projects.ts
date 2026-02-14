@@ -9,6 +9,33 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+  title: "VayuVastra",
+  description:
+    "Ward-wise Pollution Action Dashboard designed for governance use cases, transforming official AQI data into localized risk insights and actionable mitigation recommendations for citizens and municipal authorities, with geospatial mapping and trend-based alert generation.",
+  tech: [
+    "Next.js",
+    "TypeScript",
+    "TailwindCSS",
+    "FastAPI",
+    "Python",
+    "PostgreSQL",
+    "PostGIS",
+    "REST APIs",
+    "Geospatial Mapping (Leaflet/Mapbox)",
+    "Government AQI APIs (CPCB/DPCC)"
+  ],
+  github: "https://github.com/VayuRakshaks/VayuVastra",
+  featured: true,
+},
+{
+  title: "ScholarSync",
+  description:
+    "Full-stack trust analysis system leveraging ML-assisted scoring and heuristic-based domain/content evaluation to assess credibility of user-submitted opportunity links, with dynamic risk flags and recommendation generation.",
+  tech: ["Next.js", "TypeScript", "TailwindCSS", "FastAPI", "Python", "PostgreSQL", "REST APIs", "Machine Learning"],
+  github: "https://github.com/AVP2011/scholarsync",
+  featured: true,
+},
  {
     title: "Shree Insulations",
     featured: true,
