@@ -1,10 +1,29 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useState, useEffect } from "react";
 import FloatingTech from "./FloatingTech";
-import TypewriterText from "./TypewriterText";
 
 export default function HeroSection() {
+  const roles = [
+    "Full Stack Developer",
+    "ML / AI Builder",
+    "Hack4Delhi Finalist 🏆"
+  ];
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setRoleIndex((prev) => (prev + 1) % roles.length);
+        setFade(true);
+      }, 700);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       id="hero"
@@ -80,15 +99,28 @@ export default function HeroSection() {
           rounded-full border border-white/15 bg-white/5
           text-sm text-slate-200"
         >
-          <span className="h-2 w-2 rounded-full bg-green-400" />
-          Frontend Developer
+          <span
+            className={`transition-opacity duration-700 ${fade ? 'opacity-100' : 'opacity-0'
+              }`}
+          >
+            {roles[roleIndex]}
+          </span>
         </div>
 
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
           Aryan Vinay Pandey
         </h1>
 
-       <TypewriterText />
+        <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+          Building full-stack systems and ML-powered products that solve real problems
+        </p>
+
+        <div className="mt-4 flex items-center justify-center gap-2">
+          <span className="animate-pulse bg-green-400 w-2 h-2 rounded-full inline-block"></span>
+          <span className="text-sm text-slate-400">
+            Currently building: Shree Insulations (client project)
+          </span>
+        </div>
 
 
         {/* CTA */}

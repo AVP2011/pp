@@ -29,57 +29,57 @@ export default function Certifications() {
         </motion.div>
 
         {/* Certifications Grid */}
-        <div className="grid gap-6 sm:grid-cols-2">
-          {certifications.map((cert, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              whileHover={{ y: -6 }}
-              className="group relative rounded-2xl border border-white/10 
-              bg-white/5 backdrop-blur p-6 overflow-hidden"
-            >
-              {/* Left accent bar */}
-              <div
-                className="absolute left-0 top-0 h-full w-[2px]
-                bg-gradient-to-b from-white/40 via-white/10 to-transparent
-                opacity-0 group-hover:opacity-100 transition"
-              />
+        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications.map((cert, index) => {
+            const isHack4Delhi = cert.title.toUpperCase().includes('HACK4DEHLI');
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className={`group relative flex flex-col rounded-xl border p-4 transition duration-300 hover:scale-[1.02] bg-white/5 backdrop-blur overflow-hidden ${isHack4Delhi ? "border-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.2)]" : "border-white/10"
+                  }`}
+              >
+                {/* Subtle hover glow */}
+                <div
+                  className="absolute inset-0 bg-gradient-to-br
+                  from-white/10 via-transparent to-transparent
+                  opacity-0 group-hover:opacity-100 transition"
+                />
 
-              {/* Subtle hover glow */}
-              <div
-                className="absolute inset-0 bg-gradient-to-br
-                from-white/10 via-transparent to-transparent
-                opacity-0 group-hover:opacity-100 transition"
-              />
+                <div className="relative z-10 flex flex-col h-full">
+                  <div className="flex justify-between items-start gap-3">
+                    <h3 className="text-base font-semibold leading-snug">
+                      {cert.title}
+                    </h3>
+                    <span className="text-xs font-mono text-slate-400 whitespace-nowrap bg-black/20 px-2 py-0.5 rounded border border-white/5">
+                      {cert.year}
+                    </span>
+                  </div>
 
-              {/* Content */}
-              <h3 className="relative z-10 text-lg font-semibold">
-                {cert.title}
-              </h3>
+                  <p className="mt-2 text-xs md:text-sm text-slate-400 mb-6 font-medium">
+                    {cert.issuer}
+                  </p>
 
-              <p className="relative z-10 mt-2 text-sm text-slate-300">
-                {cert.issuer}
-                <span className="text-slate-500"> • {cert.year}</span>
-              </p>
-
-              {cert.link && (
-                <a
-                  href={cert.link}
-                  target="_blank"
-                  data-cursor="hover"
-                  className="relative z-10 mt-4 inline-flex items-center
-                  gap-1 text-sm text-white/90
-                  underline-offset-4 hover:underline"
-                >
-                  View Certificate
-                  <span className="opacity-70">→</span>
-                </a>
-              )}
-            </motion.div>
-          ))}
+                  <div className="mt-auto pt-4 border-t border-white/5">
+                    {cert.link && (
+                      <a
+                        href={cert.link}
+                        target="_blank"
+                        data-cursor="hover"
+                        className="inline-flex items-center gap-1 text-sm text-white/90 underline-offset-4 hover:underline"
+                      >
+                        View Certificate
+                        <span className="opacity-70">→</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

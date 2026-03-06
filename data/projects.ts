@@ -10,33 +10,41 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-  title: "VayuVastra",
-  description:
-    "Ward-wise Pollution Action Dashboard designed for governance use cases, transforming official AQI data into localized risk insights and actionable mitigation recommendations for citizens and municipal authorities, with geospatial mapping and trend-based alert generation.",
-  tech: [
-    "Next.js",
-    "TypeScript",
-    "TailwindCSS",
-    "FastAPI",
-    "Python",
-    "PostgreSQL",
-    "PostGIS",
-    "REST APIs",
-    "Geospatial Mapping (Leaflet/Mapbox)",
-    "Government AQI APIs (CPCB/DPCC)"
-  ],
-  github: "https://github.com/VayuRakshaks/VayuVastra",
-  featured: true,
-},
-{
-  title: "ScholarSync",
-  description:
-    "Full-stack trust analysis system leveraging ML-assisted scoring and heuristic-based domain/content evaluation to assess credibility of user-submitted opportunity links, with dynamic risk flags and recommendation generation.",
-  tech: ["Next.js", "TypeScript", "TailwindCSS", "FastAPI", "Python", "PostgreSQL", "REST APIs", "Machine Learning"],
-  github: "https://github.com/AVP2011/scholarsync",
-  featured: true,
-},
- {
+    title: "VayuVastra",
+    description:
+      "Ward-wise Pollution Action Dashboard designed for governance use cases, transforming official AQI data into localized risk insights and actionable mitigation recommendations for citizens and municipal authorities, with geospatial mapping and trend-based alert generation.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "TailwindCSS",
+      "FastAPI",
+      "Python",
+      "PostgreSQL",
+      "PostGIS",
+      "REST APIs",
+      "Geospatial Mapping (Leaflet/Mapbox)",
+      "Government AQI APIs (CPCB/DPCC)"
+    ],
+    github: "https://github.com/VayuRakshaks/VayuVastra",
+    featured: true,
+  },
+  {
+    title: "ScholarSync",
+    description:
+      "Full-stack trust analysis system with a built-in ML scoring engine. Trained a Random Forest classifier (scikit-learn) on 10+ URL and textual features — domain age, SSL validity, WHOIS metadata, spam keyword density — to classify opportunity links as legitimate or fraudulent. FastAPI backend returns explainable trust scores, confidence levels, and risk factor breakdowns. Integrated with a Next.js frontend.",
+    tech: ["Next.js", "TypeScript", "TailwindCSS", "FastAPI", "Python", "PostgreSQL", "REST APIs", "Machine Learning", "scikit-learn", "Random Forest", "Python ML"],
+    github: "https://github.com/AVP2011/scholarsync",
+    featured: true,
+  },
+  {
+    title: "BrokaZero",
+    description:
+      "Personal finance tracker with interactive dashboards and category-based expense insights. Built with a React frontend, FastAPI backend, PostgreSQL for persistent storage, and containerised with Docker for consistent deployment.",
+    tech: ["React", "FastAPI", "PostgreSQL", "Docker"],
+    github: "https://github.com/AVP2011/BrokaZero",
+    featured: true,
+  },
+  {
     title: "Shree Insulations",
     featured: true,
     status: "Ongoing",
@@ -52,11 +60,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Flyway",
     ],
-    // github omitted intentionally (private repo)
-    // live omitted intentionally (not deployed yet)
   },
-
-
   {
     title: "TalentHub",
     description:
@@ -66,18 +70,10 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "BrokaZero",
-    description:
-      "Personal finance tracker with interactive dashboards and category-based insights.",
-    tech: ["React", "FastAPI", "PostgreSQL", "Docker"],
-    github: "https://github.com/AVP2011/BrokaZero",
-    featured: true,
-  },
-  {
     title: "InternArea",
     description:
       "Internship browsing platform inspired by Internshala with a responsive UI.",
-    tech: ["HTML", "CSS", "JavaScript","Mern Stack","MongoDB","Firebase Auth"],
+    tech: ["HTML", "CSS", "JavaScript", "Mern Stack", "MongoDB", "Firebase Auth"],
     github: "https://github.com/AVP2011/Internshala_C",
     live: "https://internshala-c-pihq.vercel.app/",
     featured: true,

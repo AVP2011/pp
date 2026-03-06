@@ -51,6 +51,15 @@ export default function Projects() {
                   </span>
                 )}
 
+                {project.title === "ScholarSync" && (
+                  <span
+                    className="absolute top-4 left-4 text-xs px-2 py-0.5
+                  rounded-full bg-purple-600 text-white"
+                  >
+                    ML / AI
+                  </span>
+                )}
+
                 {/* Title */}
                 <h3 className="text-xl font-semibold tracking-tight">
                   {project.title}
@@ -66,9 +75,10 @@ export default function Projects() {
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="text-xs rounded-full px-3 py-1
-                      bg-white/10 text-slate-200
-                      group-hover:bg-white/15 transition"
+                      className={`text-xs rounded-full px-3 py-1 transition ${tech === "Machine Learning"
+                          ? "bg-purple-900/40 text-purple-300 border border-purple-400"
+                          : "bg-white/10 text-slate-200 group-hover:bg-white/15"
+                        }`}
                     >
                       {tech}
                     </span>

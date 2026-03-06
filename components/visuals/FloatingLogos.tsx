@@ -20,6 +20,9 @@ const logos = [
   { src: "/icons/python.svg", alt: "Python" },
   { src: "/icons/docker.svg", alt: "Docker" },
   { src: "/icons/dotenv.svg", alt: "dotenv" },
+  { alt: "scikit-learn", text: "scikit-learn" },
+  { alt: "pandas", text: "pandas" },
+  { alt: "NumPy", text: "NumPy" },
 ];
 
 export default function FloatingLogos() {
@@ -54,15 +57,20 @@ export default function FloatingLogos() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="h-10 w-10 opacity-80 hover:opacity-100 transition"
+                className={`h-10 opacity-80 hover:opacity-100 transition flex items-center justify-center ${logo.text ? "px-3 py-1 bg-white/10 rounded-full border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.05)]" : "w-10"
+                  }`}
               >
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={40}
-                  height={40}
-                  className="invert"
-                />
+                {logo.text ? (
+                  <span className="text-white text-xs font-mono font-medium whitespace-nowrap">{logo.text}</span>
+                ) : (
+                  <Image
+                    src={logo.src!}
+                    alt={logo.alt}
+                    width={40}
+                    height={40}
+                    className="invert"
+                  />
+                )}
               </motion.div>
             </div>
           </motion.div>

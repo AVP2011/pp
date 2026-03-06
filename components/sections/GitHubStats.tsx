@@ -96,19 +96,19 @@ export default function GitHubStats() {
             {[
               {
                 title: "Frontend Engineering",
-                desc: "Building responsive, accessible interfaces using React, Next.js, and Tailwind CSS.",
+                desc: "Responsive, accessible interfaces using React, Next.js, and Tailwind CSS.",
               },
               {
-                title: "UI Motion & Polish",
-                desc: "Smooth animations, micro-interactions, and refined user experiences.",
+                title: "ML & AI Integration",
+                desc: "Training and deploying ML models (Random Forest, scikit-learn) into production APIs with explainable, structured outputs.",
               },
               {
-                title: "Full-Stack Foundations",
-                desc: "REST APIs, JWT authentication, and database-backed applications.",
+                title: "Full-Stack Systems",
+                desc: "REST APIs, JWT authentication, PostgreSQL, and database-backed applications built for scale.",
               },
               {
-                title: "Learning by Building",
-                desc: "I prefer hands-on projects over tutorials and learn by shipping features.",
+                title: "Real-World Problem Solving",
+                desc: "From civic-tech platforms to trust-scoring engines — I build things that solve actual problems, not just demos.",
               },
             ].map((item, i) => (
               <div

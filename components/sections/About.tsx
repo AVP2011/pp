@@ -7,11 +7,12 @@ import { useEffect, useState } from "react";
 export default function About() {
   const [open, setOpen] = useState(false);
   const highlights = [
-  "⚡ Frontend-first mindset",
-  "🧩 Real-world project experience",
-  "🎯 Detail & performance focused",
-  "🚀 Comfortable with modern stacks",
-];
+    "⚡ Full Stack Engineering",
+    "⚡ ML / AI Integration",
+    "🧩 Real-world project experience",
+    "🎯 Detail & performance focused",
+    "🚀 Comfortable with modern stacks",
+  ];
 
 
   return (
@@ -36,8 +37,8 @@ export default function About() {
           />
 
           {/* Caption */}
-          <div className="absolute bottom-4 left-4 z-20 text-xs text-white/80">
-            Building interfaces with intention
+          <div className="absolute bottom-4 left-4 z-20 text-xs text-white/80 pr-4">
+            Building full-stack systems and ML-powered products
           </div>
 
           {/* Image */}
@@ -60,26 +61,21 @@ export default function About() {
           <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
 
           <p className="mt-6 text-slate-300 leading-relaxed">
-            I’m Aryan Pandey, a frontend developer who enjoys turning complex
-            ideas into clean, scalable, and intuitive user interfaces.
+            I'm Aryan Pandey, a full-stack developer and ML enthusiast who enjoys building systems that work end-to-end — from polished frontends to intelligent backends.
           </p>
 
           <p className="mt-4 text-slate-300 leading-relaxed">
-            I’ve worked on real-world projects using React and Next.js, focusing
-            on performance, accessibility, and motion-driven UI that feels
-            polished and purposeful.
+            I've shipped real-world projects using React, Next.js, FastAPI, Spring Boot, and scikit-learn, with a focus on clean architecture, performance, and purposeful design.
           </p>
 
           <p className="mt-4 text-slate-300 leading-relaxed">
-            I care deeply about code quality, attention to detail, and building
-            interfaces that not only look good but are easy to maintain and
-            scale within a team.
+            I care deeply about writing maintainable code and building products that are both technically solid and genuinely useful.
           </p>
 
-         {/* ===== Sliding Highlights (Recruiter Scan Zone) ===== */}
-<div className="mt-6 h-8 overflow-hidden text-sm text-slate-300">
-  <AnimatedHighlights />
-</div>
+          {/* ===== Sliding Highlights (Recruiter Scan Zone) ===== */}
+          <div className="mt-6 h-8 overflow-hidden text-sm text-slate-300">
+            <AnimatedHighlights />
+          </div>
 
 
           {/* Current Focus */}
@@ -123,32 +119,32 @@ export default function About() {
     </section>
   );
   function AnimatedHighlights() {
-  const [index, setIndex] = useState(0);
+    const [index, setIndex] = useState(0);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % highlights.length);
-    }, 2000);
+    useEffect(() => {
+      const interval = setInterval(() => {
+        setIndex((prev) => (prev + 1) % highlights.length);
+      }, 2000);
 
-    return () => clearInterval(interval);
-  }, []);
+      return () => clearInterval(interval);
+    }, []);
 
-  return (
-    <div className="relative h-8">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={index}
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -20, opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="absolute inset-0 flex items-center"
-        >
-          {highlights[index]}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-}
+    return (
+      <div className="relative h-8">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={index}
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -20, opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="absolute inset-0 flex items-center"
+          >
+            {highlights[index]}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    );
+  }
 
 }
