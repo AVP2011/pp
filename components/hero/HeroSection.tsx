@@ -118,7 +118,7 @@ export default function HeroSection() {
         <div className="mt-4 flex items-center justify-center gap-2">
           <span className="animate-pulse bg-green-400 w-2 h-2 rounded-full inline-block"></span>
           <span className="text-sm text-slate-400">
-            Currently building: Shree Insulations (client project)
+            Currently building: CareBridge AI
           </span>
         </div>
 
