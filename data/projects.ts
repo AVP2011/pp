@@ -25,8 +25,28 @@ export const projects: Project[] = [
       "Geospatial Mapping (Leaflet/Mapbox)",
       "Government AQI APIs (CPCB/DPCC)"
     ],
-    github: "https://github.com/VayuRakshaks/VayuVastra",
+    github: "https://github.com/GRINDWUS/VayuVastra",
     featured: true,
+  },
+  {
+  title: "CareBridge AI",
+  description:
+    "Agentic AI system for insurance claim analysis with multi-pass reasoning, clause extraction, and regulatory RAG. Detects rejection causes, evaluates policy alignment, and generates explainable risk insights.",
+  tech: [
+    "Next.js",
+    "TypeScript",
+    "TailwindCSS",
+    "FastAPI",
+    "Python",
+    "MedGemma",
+    "FAISS",
+    "RAG",
+    "OCR",
+    "NLP",
+    "Machine Learning"
+  ],
+  github: "https://github.com/AVP2011/CareBridge_AI",
+  featured: true,
   },
   {
     title: "ScholarSync",
@@ -75,7 +95,6 @@ export const projects: Project[] = [
       "Internship browsing platform inspired by Internshala with a responsive UI.",
     tech: ["HTML", "CSS", "JavaScript", "Mern Stack", "MongoDB", "Firebase Auth"],
     github: "https://github.com/AVP2011/Internshala_C",
-    live: "https://internshala-c-pihq.vercel.app/",
     featured: true,
   },
   {
