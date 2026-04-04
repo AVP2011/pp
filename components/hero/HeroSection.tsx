@@ -135,7 +135,7 @@ export default function HeroSection() {
           </a>
 
           <a
-            href="/resume/Aryan_Pandey_Resume(1) (1).pdf"
+            href="/resume/aryanresume.pdf"
             target="_blank"
             data-cursor="hover"
             className="px-7 py-3 rounded-xl border border-white/20 text-white
