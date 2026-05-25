@@ -15,16 +15,17 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
           className="mb-14 text-center"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">Projects</h2>
+          <h2 className="text-3xl md:text-4xl font-bold">More Projects</h2>
           <p className="mt-4 text-slate-400 max-w-2xl mx-auto">
-            Selected work showcasing frontend craftsmanship, system thinking,
-            and real-world problem solving.
+            A collection of engineering experiments, ML research, and end-to-end fullstack systems.
           </p>
         </motion.div>
 
         {/* Projects Grid */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, idx) => {
+          {projects
+            .filter((p) => p.title !== "CareBridge AI")
+            .map((project, idx) => {
             const isFeatured = project.featured ?? false;
 
             return (

@@ -6,10 +6,12 @@ import { motion, AnimatePresence } from "motion/react";
 const links = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
+  { label: "Flagship", href: "#flagship" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
-  // { label: "GitHub", href: "#github" },
+  { label: "Research", href: "#github" },
+  { label: "Background", href: "#experience" },
+  { label: "Open Source", href: "#opensource" },
+  { label: "Resume", href: "/resume/aryanresume.pdf" },
   { label: "Contact", href: "#contact" },
 ];
 

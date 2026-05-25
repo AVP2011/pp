@@ -18,27 +18,28 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-24 px-6 bg-black text-white overflow-hidden"
+      className="relative py-32 px-6 bg-black text-white overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto grid gap-12 md:grid-cols-2 items-center">
+      <div className="max-w-6xl mx-auto grid gap-16 md:grid-cols-2 items-center">
         {/* ===== Image Side ===== */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="relative w-full h-[420px] cursor-zoom-in overflow-hidden rounded-2xl"
+          className="relative w-full h-[500px] cursor-zoom-in overflow-hidden rounded-3xl group"
           onClick={() => setOpen(true)}
         >
           {/* Gradient fade */}
           <div
             className="absolute inset-0 z-10
-            bg-gradient-to-r from-black via-black/70 to-transparent"
+            bg-gradient-to-tr from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"
           />
 
           {/* Caption */}
-          <div className="absolute bottom-4 left-4 z-20 text-xs text-white/80 pr-4">
-            Building full-stack systems and ML-powered products
+          <div className="absolute bottom-6 left-6 z-20">
+             <div className="text-[10px] uppercase tracking-[0.2em] text-white/50 mb-2">Systems Specialist</div>
+             <div className="text-sm font-medium text-white/90">Aryan Pandey</div>
           </div>
 
           {/* Image */}
@@ -61,15 +62,15 @@ export default function About() {
           <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
 
           <p className="mt-6 text-slate-300 leading-relaxed">
-            I'm Aryan Pandey, a full-stack developer and ML enthusiast who enjoys building systems that work end-to-end — from polished frontends to intelligent backends.
+            I'm Aryan, a <span className="text-white font-medium">backend-focused AI systems developer</span> building retrieval pipelines and intelligent infrastructure. Currently exploring production-grade ML systems for healthcare and governance domains.
           </p>
 
           <p className="mt-4 text-slate-300 leading-relaxed">
-            I've shipped real-world projects using React, Next.js, FastAPI, Spring Boot, and scikit-learn, with a focus on clean architecture, performance, and purposeful design.
+            Interested in: RAG architectures, FastAPI design patterns, vector search optimization, document intelligence, explainable AI pipelines, and bridging the gap between research and production systems.
           </p>
 
           <p className="mt-4 text-slate-300 leading-relaxed">
-            I care deeply about writing maintainable code and building products that are both technically solid and genuinely useful.
+            Outside of code: I approach systems thinking like infrastructure design—asking why, testing edge cases, and prioritizing reliability over speed. Passionate about open source and continuous learning.
           </p>
 
           {/* ===== Sliding Highlights (Recruiter Scan Zone) ===== */}
@@ -80,8 +81,7 @@ export default function About() {
 
           {/* Current Focus */}
           <p className="mt-6 text-sm text-slate-400">
-            Currently focused on frontend development with Next.js and
-            motion-driven user interfaces.
+            Shipping production systems. Building with purpose. Continuous learning.
           </p>
         </motion.div>
       </div>

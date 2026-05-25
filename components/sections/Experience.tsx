@@ -18,12 +18,9 @@ export default function Experience() {
           transition={{ duration: 0.6 }}
           className="mb-16 text-center"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">Experience</h2>
+          <h2 className="text-3xl md:text-4xl font-bold">Professional Journey</h2>
           <p className="mt-4 text-slate-400 max-w-2xl mx-auto text-sm">
-            While my professional experience is currently early-stage, I focus
-            on building strong fundamentals, shipping real projects, and
-            learning fast. I actively seek opportunities where I can contribute,
-            grow, and take ownership of meaningful frontend work.
+            From learning fast and building real-world projects to contributing to systems that matter. My focus is on shipping quality work, solving complex problems, and continuous growth through hands-on experience.
           </p>
         </motion.div>
 

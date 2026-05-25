@@ -6,9 +6,10 @@ import FloatingTech from "./FloatingTech";
 
 export default function HeroSection() {
   const roles = [
-    "Full Stack Developer",
-    "ML / AI Builder",
-    "Hack4Delhi Finalist 🏆"
+    "Backend & AI Systems Developer",
+    "Retrieval Pipeline Engineer",
+    "Full Stack Builder",
+    "Hack4Delhi 2026 Finalist 🏆"
   ];
   const [roleIndex, setRoleIndex] = useState(0);
   const [fade, setFade] = useState(true);
@@ -111,14 +112,14 @@ export default function HeroSection() {
           Aryan Vinay Pandey
         </h1>
 
-        <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-          Building full-stack systems and ML-powered products that solve real problems
+        <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Building healthcare and governance-focused <span className="text-white font-medium">intelligent systems</span> using RAG pipelines, FastAPI, and retrieval-driven AI architectures.
         </p>
 
         <div className="mt-4 flex items-center justify-center gap-2">
           <span className="animate-pulse bg-green-400 w-2 h-2 rounded-full inline-block"></span>
           <span className="text-sm text-slate-400">
-            Currently building: CareBridge AI
+            Flagship Project: CareBridge AI
           </span>
         </div>
 
