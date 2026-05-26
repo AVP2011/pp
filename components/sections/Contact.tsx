@@ -128,11 +128,7 @@ export default function Contact() {
         </div>
 
         {/* Technical Footer (Subtle) */}
-        <div className="mt-20 opacity-20 flex justify-center gap-8 text-[10px] uppercase tracking-[0.2em] text-white font-mono">
-          <span>Uptime: 99.9%</span>
-          <span>Latent Space: Optimized</span>
-          <span>Status: Ready</span>
-        </div>
+        
       </motion.div>
     </section>
   );
