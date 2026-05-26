@@ -74,7 +74,7 @@ export default function Learning() {
           transition={{ duration: 0.6, delay: 0.32 }}
           className="mt-16 text-center text-sm text-slate-400 max-w-2xl mx-auto"
         >
-          Transitioning from full-stack web development to ML systems engineering. Treating ML like infrastructure—reliability, scalability, and production-readiness first.
+          Transitioning from full stack web development to ML systems engineering. Treating ML like infrastructure reliability, scalability, and production readiness first.
         </motion.p>
       </div>
     </section>
