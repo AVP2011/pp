@@ -41,7 +41,7 @@ export const certifications = [
     title: "Web Development Internship",
     issuer: "NULLCLASS",
     year: "OCT-2025",
-    link: "https://www.nullclass.com/certificates/691c62fe6755928b4e0d8544",
+    link: "https://drive.google.com/file/d/1Pi7DRj1FivqHRjGsno9ZFea842AtdXnn/view?usp=drivesdk",
   },
    
 ];
