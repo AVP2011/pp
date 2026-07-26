@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { certifications } from "@/data/certifications";
+import SectionReveal from "@/components/ui/SectionReveal";
 
 export default function Certifications() {
   return (
@@ -23,9 +24,10 @@ export default function Certifications() {
         </motion.div>
 
         {/* Certifications Grid - Smaller, more subtle cards */}
+        <SectionReveal from="bottom">
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {certifications.map((cert, index) => {
-            const isHack4Delhi = cert.title.toUpperCase().includes('HACK4DEHLI');
+            const isHack4Delhi = cert.title.toUpperCase().includes('HACK4DELHI');
             return (
               <motion.div
                 key={index}
@@ -63,6 +65,7 @@ export default function Certifications() {
             );
           })}
         </div>
+        </SectionReveal>
       </div>
     </section>
   );

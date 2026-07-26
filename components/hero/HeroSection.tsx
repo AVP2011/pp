@@ -125,24 +125,24 @@ export default function HeroSection() {
 
 
         {/* CTA */}
-        <div className="mt-10 flex justify-center gap-4">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#projects"
             data-cursor="hover"
-            className="px-7 py-3 rounded-xl bg-white text-black font-medium
-            hover:scale-105 transition-transform"
+            className="w-full sm:w-auto px-7 py-3 rounded-xl bg-white text-black font-medium
+            hover:scale-105 transition-transform text-center"
           >
             View Projects
           </a>
 
           <a
-            href="/resume/aryanresume.pdf"
+            href="/resume"
             target="_blank"
             data-cursor="hover"
-            className="px-7 py-3 rounded-xl border border-white/20 text-white
-            hover:bg-white/10 transition"
+            className="w-full sm:w-auto px-7 py-3 rounded-xl border border-white/20 text-white
+            hover:bg-white/10 transition text-center"
           >
-            Download Resume
+            View / Print Resume
           </a>
         </div>
       </motion.div>

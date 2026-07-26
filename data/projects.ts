@@ -6,13 +6,32 @@ export type Project = {
   github?: string;
   live?: string;
   featured?: boolean;
+  video?: string;
 };
 
 export const projects: Project[] = [
   {
+    title: "CareBridge AI",
+    description:
+      "Healthcare Policy Intelligence Platform combining OCR, semantic retrieval, structured policy parsing, and LLM-based interpretation. Engineered deterministic validation workflows integrating rule-based checks with LLM outputs for insurance policy adjudication.",
+    tech: [
+      "FastAPI",
+      "Next.js",
+      "PyTorch",
+      "Hugging Face",
+      "FAISS",
+      "PostgreSQL",
+      "Docker",
+      "Tesseract OCR",
+    ],
+    github: "https://github.com/AVP2011/CareBridge_AI",
+    featured: true,
+    video: "public/videos/Carebridge1.mp4",
+  },
+  {
     title: "VayuVastra",
     description:
-      "Geo-spatial governance dashboard processing real-time air quality data from CPCB/DPCC sensors. Built PostGIS-backed anomaly detection pipeline with FastAPI, geospatial indexing, and rule-based escalation for municipal risk intelligence.",
+      "Geo-spatial governance dashboard processing real-time environmental data from CPCB/DPCC sensors. Implemented PostGIS spatial indexing and rule-based escalation workflows within FastAPI backend for municipal risk intelligence.",
     tech: [
       "FastAPI",
       "PostgreSQL",
@@ -24,44 +43,31 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/GRINDWUS/VayuVastra",
     featured: true,
-  },
-  {
-    title: "CareBridge AI",
-    description:
-      "Agentic system for automated insurance claim adjudication. Orchestrated a RAG pipeline using FAISS and MedGemma to validate multi-page medical claims against IRDAI compliance standards.",
-    tech: [
-      "Agentic RAG",
-      "Python",
-      "MedGemma",
-      "FAISS",
-      "FastAPI",
-      "Tesseract OCR",
-    ],
-    github: "https://github.com/AVP2011/CareBridge_AI",
-    featured: true,
+    video: "public/videos/Vayuvastra1.mp4",
   },
   {
     title: "ScholarSync",
     description:
-      "ML-based fraud detection for job simulation platforms. Trained Random Forest classifier on domain metadata (SSL cert age, entropy, historical patterns). Exposed feature importance via FastAPI REST endpoints for explainability.",
+      "Backend verification workflow evaluating scholarship opportunities using trust scoring and fraud-indicator analysis. Trained Random Forest classifiers on domain metadata and exposed explainable REST APIs via FastAPI.",
     tech: ["Scikit-learn", "Python", "FastAPI", "Random Forest", "Next.js", "MLOps"],
     github: "https://github.com/AVP2011/scholarsync",
     featured: true,
+    video: "https://youtu.be/paF9YH32e_Y?feature=shared"
   },
   {
     title: "BrokaZero",
     description:
-      "Async FastAPI backend for expense categorization and financial tracking. Engineered concurrent request handling with async/await patterns, Docker containerization, PostgreSQL persistence, and REST API design for real-time data operations.",
-    tech: ["FastAPI", "React", "PostgreSQL", "Docker", "REST API"],
+      "Zero-brokerage trading simulation and financial portfolio platform (5paisa-style fintech app). Built an async FastAPI backend handling concurrent portfolio management, trade ledger logging, and real-time market data REST endpoints.",
+    tech: ["FastAPI", "React.js", "PostgreSQL", "Docker", "JWT", "REST API"],
     github: "https://github.com/AVP2011/BrokaZero",
     featured: true,
   },
   {
-    title: "Shree Insulations",
+    title: "Shreeinsul",
     featured: true,
     status: "Ongoing",
     description:
-      "B2B manufacturing portal orchestrating Spring Boot backend with Next.js frontend. Engineered JWT-based role-based access control, PostgreSQL relational schema for inventory tracking, and RESTful endpoints for order management and production workflows.",
+      "Enterprise B2B manufacturing and inventory management portal. Engineered a Spring Boot REST backend with Next.js frontend, JWT role-based access control, PostgreSQL relational schemas, and inventory tracking endpoints.",
     tech: [
       "Spring Boot",
       "Next.js",
@@ -70,6 +76,7 @@ export const projects: Project[] = [
       "JWT",
       "RESTful Design",
     ],
+    github: "https://github.com/AVP2011/Shreeinsul10",
   },
   {
     title: "TalentHub",

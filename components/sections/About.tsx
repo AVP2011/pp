@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import SectionReveal from "@/components/ui/SectionReveal";
 
 export default function About() {
   const [open, setOpen] = useState(false);
@@ -22,6 +23,7 @@ export default function About() {
     >
       <div className="max-w-6xl mx-auto grid gap-16 md:grid-cols-2 items-center">
         {/* ===== Image Side ===== */}
+        <SectionReveal from="left">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -51,8 +53,10 @@ export default function About() {
             priority
           />
         </motion.div>
+        </SectionReveal>
 
         {/* ===== Text Side ===== */}
+        <SectionReveal from="right">
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -84,6 +88,7 @@ export default function About() {
             Shipping production systems. Building with purpose. Continuous learning.
           </p>
         </motion.div>
+        </SectionReveal>
       </div>
 
       {/* ===== Lightbox Modal ===== */}

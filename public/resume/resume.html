@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aryan Vinay Pandey - AI Systems Engineer Resume</title>
+  <meta name="description" content="Resume of Aryan Vinay Pandey - Computer Engineering student focused on AI systems, intelligent document processing, and retrieval-augmented generation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================
+       Strict Single-Page ATS-Optimized Resume CSS
+       ========================================== */
+    :root {
+      --primary: #0f172a;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --bg: #ffffff;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background-color: #f8fafc;
+      line-height: 1.35;
+      font-size: 9pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .resume-container {
+      max-width: 800px;
+      margin: 10px auto;
+      background: var(--bg);
+      padding: 24px 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+    }
+
+    /* Top Bar Controls for Web View */
+    .controls {
+      max-width: 800px;
+      margin: 10px auto 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1e293b;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Header Styling */
+    header {
+      text-align: center;
+      border-bottom: 1.5px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 8.5pt;
+      color: var(--text-muted);
+    }
+
+    .contact-info a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-info a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .separator {
+      color: #94a3b8;
+    }
+
+    /* Section Styling */
+    section {
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin-bottom: 4px;
+      color: var(--text);
+      text-align: justify;
+      line-height: 1.35;
+    }
+
+    /* Items Layout */
+    .item {
+      margin-bottom: 7px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .item-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .item-subtitle {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .item-date {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .tech-stack-line {
+      font-size: 8pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .project-links {
+      font-size: 8pt;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .project-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Bullet Lists */
+    ul {
+      list-style-type: disc;
+      margin-left: 14px;
+      margin-bottom: 2px;
+    }
+
+    li {
+      margin-bottom: 2px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills Section Styling */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 10px;
+      font-size: 8.5pt;
+    }
+
+    .skill-category {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .skill-list {
+      color: var(--text);
+    }
+
+    /* Compact Certifications Grid */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 12px;
+      font-size: 8.5pt;
+    }
+
+    .cert-item {
+      line-height: 1.3;
+    }
+
+    /* Print Styles for Perfect 1-Page Output */
+    @media print {
+      @page {
+        size: A4;
+        margin: 8mm 10mm;
+      }
+
+      html, body {
+        background: #ffffff;
+        font-size: 8.5pt;
+        height: auto;
+      }
+
+      .controls {
+        display: none !important;
+      }
+
+      .resume-container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      header {
+        border-bottom: 1.5pt solid #000;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        color: #000000;
+        font-size: 18pt;
+      }
+
+      .subtitle {
+        color: #1e3a8a;
+        font-size: 9pt;
+      }
+
+      h2 {
+        color: #000000;
+        border-bottom: 1pt solid #64748b;
+        font-size: 9.5pt;
+        page-break-after: avoid;
+      }
+
+      .item {
+        page-break-inside: avoid;
+      }
+
+      .contact-info a, .project-links a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Printable Controls -->
+  <div class="controls">
+    <button onclick="window.print()" class="btn">
+      🖨️ Print / Download 1-Page PDF
+    </button>
+    <a href="/" class="btn btn-secondary">
+      🏠 Back to Portfolio
+    </a>
+  </div>
+
+  <div class="resume-container">
+    
+    <!-- HEADER -->
+    <header>
+      <h1>ARYAN VINAY PANDEY</h1>
+      <div class="subtitle">AI Systems Engineer & Full Stack Developer</div>
+      <div class="contact-info">
+        <span>Mumbai, India</span>
+        <span class="separator">•</span>
+        <span>+91 7977469224</span>
+        <span class="separator">•</span>
+        <a href="mailto:aryanvinaypandey20@gmail.com">aryanvinaypandey20@gmail.com</a>
+        <span class="separator">•</span>
+        <a href="https://github.com/AVP2011" target="_blank">github.com/AVP2011</a>
+        <span class="separator">•</span>
+        <a href="https://linkedin.com/in/aryan-vinay-pandey" target="_blank">linkedin.com/in/aryan-vinay-pandey</a>
+      </div>
+    </header>
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section>
+      <h2>Professional Summary</h2>
+      <p>
+        Computer Engineering student focused on AI systems, intelligent document processing, and retrieval-augmented generation. Experienced in building production-oriented backend services and AI applications using FastAPI, PyTorch, Hugging Face, FAISS, and PostgreSQL. Developing CareBridge AI, a healthcare policy intelligence platform combining OCR, vector search, structured reasoning, and LLM document analysis. Seeking an Applied AI or AI Systems Engineering role to build reliable production AI systems.
+      </p>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section>
+      <h2>Selected Projects</h2>
+
+      <!-- CareBridge AI -->
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">CareBridge AI</span>
+            <span class="item-subtitle"> — Healthcare Policy Intelligence Platform</span>
+          </div>
+          <span class="item-date">2026 – Present</span>
+        </div>
+        <div class="tech-stack-line">
+          Selected Tech: FastAPI • Next.js • PyTorch • Hugging Face • FAISS • PostgreSQL • Docker • Tesseract OCR
+        </div>
+        <div class="project-links">
+          Links: <a href="https://github.com/AVP2011/CareBridge_AI" target="_blank">GitHub Repository</a> <span class="separator">|</span> <a href="https://github.com/AVP2011/CareBridge_AI#architecture" target="_blank">Architecture & Docs</a>
+        </div>
+        <ul>
+          <li>Engineered an end-to-end RAG document intelligence pipeline combining OCR, semantic retrieval, structured policy parsing, and LLM-based interpretation for medical insurance claims.</li>
+          <li>Designed deterministic validation workflows integrating rule-based checks with LLM outputs to improve policy interpretation consistency.</li>
+          <li>Built a FAISS-based semantic retrieval layer supporting clause-level search across complex insurance policies and regulatory documents.</li>
+        </ul>
+      </div>
+
+      <!-- VayuVastra -->
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">VayuVastra</span>
+            <span class="item-subtitle"> — Geo-Spatial Governance & Anomaly Detection Dashboard</span>
+          </div>
+          <span class="item-date">Jan 2026</span>
+        </div>
+        <div class="tech-stack-line">
+          Selected Tech: FastAPI • PostgreSQL • PostGIS • Python • Next.js • Leaflet
+        </div>
+        <div class="project-links">
+          Links: <a href="https://github.com/GRINDWUS/VayuVastra" target="_blank">GitHub Repository</a>
+        </div>
+        <ul>
+          <li>Engineered a geo-spatial environmental anomaly detection pipeline consuming live CPCB/DPCC sensor feeds across municipal zones.</li>
+          <li>Implemented PostGIS spatial indexing and rule-based escalation workflows within FastAPI backend for automated risk notifications.</li>
+        </ul>
+      </div>
+
+      <!-- ScholarSync -->
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">ScholarSync</span>
+            <span class="item-subtitle"> — Verification & Trust Scoring Workflow</span>
+          </div>
+          <span class="item-date">2025</span>
+        </div>
+        <div class="tech-stack-line">
+          Selected Tech: Scikit-learn • Python • FastAPI • Random Forest • Next.js
+        </div>
+        <div class="project-links">
+          Links: <a href="https://github.com/AVP2011/scholarsync" target="_blank">GitHub Repository</a> <span class="separator">|</span> <a href="https://youtu.be/paF9YH32e_Y?feature=shared" target="_blank">Video Demo</a>
+        </div>
+        <ul>
+          <li>Developed backend verification workflows evaluating scholarship opportunities using Random Forest trust scoring and domain metadata analysis.</li>
+          <li>Exposed model feature importance via structured REST APIs to deliver clear explainability metrics for risk assessment decisions.</li>
+        </ul>
+      </div>
+
+      <!-- BrokaZero & Shreeinsul -->
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">BrokaZero & Shreeinsul</span>
+            <span class="item-subtitle"> — Enterprise & Fintech Backend Platforms</span>
+          </div>
+          <span class="item-date">2024 – 2025</span>
+        </div>
+        <div class="tech-stack-line">
+          Selected Tech: FastAPI • Spring Boot • Next.js • PostgreSQL • Docker • JWT
+        </div>
+        <div class="project-links">
+          Links: <a href="https://github.com/AVP2011/BrokaZero" target="_blank">BrokaZero GitHub</a> <span class="separator">|</span> <a href="https://github.com/AVP2011/Shreeinsul10" target="_blank">Shreeinsul GitHub</a>
+        </div>
+        <ul>
+          <li><strong>BrokaZero:</strong> Built async FastAPI backend for zero-brokerage trading simulation (5paisa-style fintech app), handling portfolio ledgers and REST APIs.</li>
+          <li><strong>Shreeinsul:</strong> Engineered Spring Boot REST backend with Next.js frontend, JWT access control, and PostgreSQL schemas for B2B inventory tracking.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section>
+      <h2>Work Experience</h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">Web Development Intern</span>
+            <span class="item-subtitle"> — NullClass</span>
+          </div>
+          <span class="item-date">Oct 2025 – Nov 2025</span>
+        </div>
+        <ul>
+          <li>Developed reusable React components, integrated REST APIs, and implemented JWT-based authentication workflows across production web modules.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">AI Engineering:</div>
+        <div class="skill-list">PyTorch, Hugging Face, FAISS, LangChain, Sentence Transformers, RAG, Semantic Search, Information Retrieval, OCR (Tesseract), IDP</div>
+
+        <div class="skill-category">Backend & Frontend:</div>
+        <div class="skill-list">FastAPI, Flask, Spring Boot, REST APIs, Asynchronous I/O • React.js, Next.js, TypeScript, JavaScript, TailwindCSS</div>
+
+        <div class="skill-category">Databases & Tools:</div>
+        <div class="skill-list">PostgreSQL, PostGIS, MongoDB, Vector Stores (FAISS) • Docker, Git, GitHub Actions, JWT, Linux, Postman</div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & CERTIFICATIONS -->
+    <section>
+      <h2>Achievements & Industry Certifications</h2>
+      <div class="cert-grid">
+        <div class="cert-item"><strong>Hack4Delhi 2026 Finalist:</strong> Top municipal VayuVastra platform.</div>
+        <div class="cert-item"><strong>Innovation Marathon 2026:</strong> Semi-Finalist in AI architecture.</div>
+        <div class="cert-item"><strong>Oracle Agentic AI Associate (2026):</strong> Certified in agentic AI & LLMs.</div>
+        <div class="cert-item"><strong>SAP Certified Advanced Course (2026):</strong> Enterprise tech integration.</div>
+        <div class="cert-item"><strong>LavaPunk Hackathon (Devpost, 2025):</strong> Global AI web project submission.</div>
+        <div class="cert-item"><strong>SIH 2025 & Adobe Hackathons:</strong> Govt of India & Adobe finalist/participant.</div>
+        <div class="cert-item"><strong>AWS Solutions Architecture (Forage):</strong> Multi-region cloud modeling.</div>
+        <div class="cert-item"><strong>TATA GenAI Analytics & Deloitte Tech:</strong> Forage industry simulations.</div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+      <h2>Education</h2>
+      
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">Bachelor of Engineering (B.E) in Computer Engineering</span>
+          </div>
+          <span class="item-date">2023 – 2027</span>
+        </div>
+        <div class="item-subtitle">Mahatma Gandhi Mission's College of Engineering and Technology, Navi Mumbai, Maharashtra</div>
+        <div style="font-size: 8pt; color: var(--text-muted); margin-top: 1px;">
+          Relevant Coursework: Data Structures & Algorithms, DBMS, Computer Networks, Operating Systems, Artificial Intelligence, Software Engineering.
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div>
+            <span class="item-title">Higher Secondary Certificate (HSC) — Science (PCM & IT)</span>
+          </div>
+          <span class="item-date">2021 – 2023</span>
+        </div>
+        <div class="item-subtitle">R.K.T College of Arts, Science and Commerce, Ulhasnagar, Maharashtra</div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

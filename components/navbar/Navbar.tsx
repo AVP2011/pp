@@ -11,7 +11,7 @@ const links = [
   { label: "Research", href: "#github" },
   { label: "Background", href: "#experience" },
   { label: "Open Source", href: "#opensource" },
-  { label: "Resume", href: "/resume/aryanresume.pdf" },
+  { label: "Resume", href: "/resume" },
   { label: "Contact", href: "#contact" },
 ];
 

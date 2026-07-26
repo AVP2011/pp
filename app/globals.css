@@ -24,9 +24,18 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+@media (pointer: fine) {
+  html, body {
+    cursor: none;
+  }
+}
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
 html,
 body {
-  cursor: none;
   overflow-x: hidden;
 }
 html {

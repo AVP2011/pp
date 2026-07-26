@@ -56,7 +56,7 @@ export default function AdaptiveCursor() {
     <>
       {/* ===== Outer Ring ===== */}
       <motion.div
-        className="fixed top-0 left-0 z-[9999] pointer-events-none
+        className="custom-cursor fixed top-0 left-0 z-[9999] pointer-events-none
         rounded-full border border-white/40"
         animate={{
           x: position.x - 18,
@@ -77,7 +77,7 @@ export default function AdaptiveCursor() {
 
       {/* ===== Core Dot ===== */}
       <motion.div
-        className="fixed top-0 left-0 z-[9999] pointer-events-none
+        className="custom-cursor fixed top-0 left-0 z-[9999] pointer-events-none
         h-2.5 w-2.5 rounded-full bg-white mix-blend-difference"
         animate={{
           x: position.x - 5,

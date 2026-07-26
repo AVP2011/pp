@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowRight, Database, Brain, Search, ShieldCheck, FileText, Activity } from "lucide-react";
+import { Database, Brain, Search, ShieldCheck, FileText, Activity } from "lucide-react";
 
 export default function FlagshipProject() {
   const pipeline = [
@@ -76,26 +76,61 @@ export default function FlagshipProject() {
                 className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-[10px] uppercase tracking-wider font-semibold hover:bg-white/10 transition-all opacity-50 hover:opacity-100"
               >
                 System Design
+                
                </a>
             </div>
           </div>
 
-          {/* Compact visual Side */}
-          <div className="flex-1 bg-white/[0.02] border border-white/5 rounded-2xl p-6 backdrop-blur-sm">
-            <div className="text-[10px] text-slate-500 uppercase tracking-widest mb-6 border-b border-white/5 pb-4">
-               Execution Pipeline
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {pipeline.map((step, i) => (
-                <div key={i} className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/5 group hover:border-indigo-500/30 transition-all">
-                  <div className="text-indigo-400 mb-2 group-hover:scale-110 transition-transform">
-                    {step.icon}
+          {/* Video + Visual Side */}
+          <div className="flex-1 space-y-4">
+            {/* ===== LOOPING VIDEO PREVIEW ===== */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="relative rounded-2xl overflow-hidden border border-white/10 bg-black aspect-video group"
+            >
+              {/* Glowing top border accent */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent z-10" />
+              
+              {/* Badge */}
+              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm border border-white/10 rounded-md px-2.5 py-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                <span className="text-[10px] font-mono text-white/70 uppercase tracking-widest">Live Demo Preview</span>
+              </div>
+
+              <video
+                src="/videos/Carebridge1.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+              />
+
+              {/* Subtle overlay for brand feel */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+            </motion.div>
+
+            {/* Compact Pipeline */}
+            <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-5 backdrop-blur-sm">
+              <div className="text-[10px] text-slate-500 uppercase tracking-widest mb-4 border-b border-white/5 pb-3">
+                Execution Pipeline
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {pipeline.map((step, i) => (
+                  <div key={i} className="flex flex-col items-center p-2.5 rounded-xl bg-white/5 border border-white/5 group hover:border-indigo-500/30 transition-all">
+                    <div className="text-indigo-400 mb-1.5 group-hover:scale-110 transition-transform">
+                      {step.icon}
+                    </div>
+                    <div className="text-[9px] text-white/60 font-medium text-center leading-tight truncate w-full">
+                      {step.name}
+                    </div>
                   </div>
-                  <div className="text-[9px] text-white/60 font-medium text-center leading-tight truncate w-full">
-                    {step.name}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>

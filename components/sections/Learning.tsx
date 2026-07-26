@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import SectionReveal from "@/components/ui/SectionReveal";
 
 export default function Learning() {
   const learningAreas = [
@@ -43,6 +44,7 @@ export default function Learning() {
         </motion.div>
 
         {/* Learning Grid */}
+        <SectionReveal from="bottom">
         <div className="grid md:grid-cols-2 gap-8">
           {learningAreas.map((area, idx) => (
             <motion.div
@@ -65,6 +67,7 @@ export default function Learning() {
             </motion.div>
           ))}
         </div>
+        </SectionReveal>
 
         {/* Context */}
         <motion.p

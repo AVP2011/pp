@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import ClientProviders from "@/components/ClientProviders";
+import { AppStateProvider } from "@/components/lib/app-state";  
 
 export const metadata: Metadata = {
   title: "Aryan Pandey | Full Stack & ML Developer",
@@ -23,7 +24,9 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-black text-white antialiased">
         <ClientProviders />
-        {children}
+        <AppStateProvider>
+          {children}
+        </AppStateProvider>
       </body>
     </html>
   );
