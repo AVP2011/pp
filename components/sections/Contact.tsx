@@ -375,7 +375,7 @@ export default function Contact() {
         </div>
 
         {/* Bottom status bar */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -389,7 +389,7 @@ export default function Contact() {
           <span>Response SLA: 24h</span>
           <span>Status: Ready</span>
           <span>Latent Space: Optimized</span>
-        </motion.div>
+        </motion.div> */}
       </div>
     
     </section>

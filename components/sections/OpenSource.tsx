@@ -478,7 +478,7 @@ export default function OpenSource() {
 
           {/* Real Live Commit Heatmap */}
           <SectionReveal from="right">
-            <div className="rounded-2xl border border-white/8 bg-[#0d0d0d] p-6 h-full flex flex-col justify-between">
+            <div className="rounded-2xl border border-white/8 bg-[#0d0d0d] p-6 h-full flex flex-col justify-between overflow-hidden">
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-2">
