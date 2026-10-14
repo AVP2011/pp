@@ -7,6 +7,7 @@ export type Project = {
   live?: string;
   featured?: boolean;
   video?: string;
+  yt?: string;
 };
 
 export const projects: Project[] = [
@@ -27,6 +28,31 @@ export const projects: Project[] = [
     github: "https://github.com/AVP2011/CareBridge_AI",
     featured: true,
     video: "public/videos/Carebridge1.mp4",
+  },
+  {
+    title: "AstraGuard",
+
+    description:
+      "AstraGuard is an aerospace-grade reliability and prognostic platform designed for early screening and degradation forecasting during semiconductor qualification and burn-in testing (MIL-STD-883 Method 1015, AEC-Q100).Conventional qualification and burn-in procedures can require extended thermal stress testing depending on applicable device and qualification requirements. This consumes significant electrical energy, chamber time, and ATE operator bandwidth.",
+
+    tech: [
+      "FastAPI",
+      "Next.js",
+      "XGBoost",
+      "SHAP",
+      "Python",
+      "Pandas",
+      "NumPy",
+      "scikit-learn",
+      "Docker",
+    ],
+
+    github: "https://github.com/GRINDWUS/Anomaly-Detection",
+
+    featured: true,
+
+    video: "https://youtu.be/Kl_Y-fBajA8?si=KSHPD2UlzdgcAMrI",
+    yt: "https://youtu.be/Kl_Y-fBajA8?si=KSHPD2UlzdgcAMrI"
   },
   {
     title: "VayuVastra",

@@ -30,9 +30,9 @@ export const certifications = [
     link: "https://drive.google.com/file/d/1Hp0SQSCdJDgHGqLoaqanyJW8S-3QaNPq/view?usp=drive_link"
   },
   {
-    title: "Smart India Hackathon (SIH) – Participant",
-    issuer: "Government of India",
-    year: "SEP 2025",
+    title: "SIH 2026 Internal Hackathon – 2nd Runner-Up",
+    issuer: "Smart India Hackathon",
+    year: "2026",
     link: "https://drive.google.com/file/d/1B1-wZNKnF84WZMRUdaXrPvJ6KrY_sdrC/view",
   },
   {

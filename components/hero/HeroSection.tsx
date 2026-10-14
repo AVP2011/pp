@@ -1,160 +1,220 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useState, useEffect } from "react";
-import FloatingTech from "./FloatingTech";
+import { useState, useEffect, useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 
-export default function HeroSection() {
-  const roles = [
-    "Backend & AI Systems Developer",
-    "Retrieval Pipeline Engineer",
-    "Full Stack Builder",
-    "Hack4Delhi 2026 Finalist 🏆"
-  ];
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [fade, setFade] = useState(true);
+// Titles from Aryan's resume to cycle through with typewriter
+const TYPEWRITER_WORDS = [
+  "a Builder",
+  "an AI Systems Engineer",
+  "a Backend Architect",
+  "an Applied ML Developer",
+  "a Full-Stack Builder",
+];
+
+function TypewriterText() {
+  const [wordIndex, setWordIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setFade(false);
-      setTimeout(() => {
-        setRoleIndex((prev) => (prev + 1) % roles.length);
-        setFade(true);
-      }, 700);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
+    const currentWord = TYPEWRITER_WORDS[wordIndex];
+
+    // Pause when full word is typed
+    if (!isDeleting && subIndex === currentWord.length) {
+      const timeout = setTimeout(() => setIsDeleting(true), 2000);
+      return () => clearTimeout(timeout);
+    }
+
+    // Pause before typing next word after deleting
+    if (isDeleting && subIndex === 0) {
+      setIsDeleting(false);
+      setWordIndex((prev) => (prev + 1) % TYPEWRITER_WORDS.length);
+      return;
+    }
+
+    // Typing speed (65ms) vs deleting speed (30ms)
+    const timeout = setTimeout(
+      () => {
+        setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
+      },
+      isDeleting ? 30 : 65
+    );
+
+    return () => clearTimeout(timeout);
+  }, [subIndex, isDeleting, wordIndex]);
+
+  return (
+    <span className="inline-flex items-center">
+      <span
+        style={{
+          background: "linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #71717a 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+        }}
+      >
+        {TYPEWRITER_WORDS[wordIndex].substring(0, subIndex)}
+      </span>
+      <motion.span
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 0.75, repeat: Infinity, ease: "linear" }}
+        className="inline-block ml-1 text-zinc-400 font-light"
+        style={{ WebkitTextFillColor: "#71717a" }}
+      >
+        |
+      </motion.span>
+    </span>
+  );
+}
+
+export default function HeroSection() {
+  // Scroll exit effects when scrolling down out of the hero section
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const exitOpacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.7, 0]);
+  const exitScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const exitY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
-      className="relative min-h-screen overflow-hidden flex items-center justify-center"
+      className="relative min-h-[92vh] w-full flex flex-col justify-between items-center text-center overflow-hidden bg-[#0a0a0c]"
+      style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      {/* ===== Base Animated Gradient ===== */}
+      {/* ── Background Dot Grid ── */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-br
-        from-slate-950 via-black to-indigo-950"
-        animate={{
-          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.14 }}
+        transition={{ duration: 1.2 }}
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
         }}
-        transition={{
-          duration: 30,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        style={{ backgroundSize: "200% 200%" }}
       />
 
-      {/* ===== Abstract Orbital Motion (Rayo-style) ===== */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Primary ambient orb */}
-        <motion.div
-          className="absolute left-1/2 top-1/2 h-[520px] w-[520px]
-          rounded-full bg-indigo-500/10 blur-[160px]"
-          animate={{ rotate: 360 }}
-          transition={{
-            duration: 120,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
-
-        {/* Secondary ambient orb */}
-        <motion.div
-          className="absolute left-1/2 top-1/2 h-[420px] w-[420px]
-          rounded-full bg-blue-500/10 blur-[150px]"
-          animate={{ rotate: -360 }}
-          transition={{
-            duration: 160,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
-
-        {/* Demon red edge light */}
-        <motion.div
-          className="absolute top-1/3 -right-48 h-[320px] w-[320px]
-          rounded-full bg-red-600/10 blur-[180px]"
-          animate={{ y: [0, 120, 0] }}
-          transition={{
-            duration: 90,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
-      </div>
-
-      {/* ===== Floating Tech Logos (Correct style & size) ===== */}
-      <FloatingTech />
-
-      {/* ===== Content ===== */}
+      {/* ── Film Grain Noise Overlay ── */}
       <motion.div
-        className="relative z-10 max-w-4xl px-6 text-center"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.02 }}
+        transition={{ duration: 1 }}
+        className="absolute inset-0 pointer-events-none mix-blend-overlay"
+        style={{
+          backgroundImage: "url('/images/noise.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
+
+      {/* ── Subtle Center Ambient Glow (Monochrome/Slate only) ── */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 60%)",
+        }}
+      />
+
+      {/* ── Top Rule ── */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-white/[0.06]" />
+
+      {/* ════════════════ MAIN CONTENT (Bold Centered Typography) ════════════════ */}
+      <motion.div
+        style={{ opacity: exitOpacity, scale: exitScale, y: exitY }}
+        className="relative z-10 w-full max-w-4xl mx-auto px-6 pt-32 sm:pt-36 md:pt-40 pb-14 flex-1 flex flex-col justify-center items-center"
       >
-        {/* Role Badge */}
-        <div
-          className="mb-6 inline-flex items-center gap-2 px-4 py-1.5
-          rounded-full border border-white/15 bg-white/5
-          text-sm text-slate-200"
+        {/* Category Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="text-[11px] sm:text-xs font-mono tracking-[0.28em] uppercase text-zinc-500 font-medium mb-5"
         >
-          <span
-            className={`transition-opacity duration-700 ${fade ? 'opacity-100' : 'opacity-0'
-              }`}
-          >
-            {roles[roleIndex]}
-          </span>
-        </div>
+          AI SYSTEMS · RAG PIPELINES · FASTAPI · FULL-STACK
+        </motion.p>
 
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-          Aryan Vinay Pandey
-        </h1>
+        {/* Main Headline with Typewriter */}
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.15] mb-5 select-none flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5"
+        >
+          <span>I&apos;m Aryan,</span>
+          <TypewriterText />
+        </motion.h1>
 
-        <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Building healthcare and governance-focused <span className="text-white font-medium">intelligent systems</span> using RAG pipelines, FastAPI, and retrieval-driven AI architectures.
-        </p>
+        {/* Bio Paragraph */}
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-8 font-normal"
+        >
+          Computer Engineering student building production AI systems, RAG pipelines, and intelligent document processing with FastAPI, PyTorch, and PostgreSQL. Creator of CareBridge AI. Focused on reliable, high-throughput AI engineering.
+        </motion.p>
 
-        <div className="mt-4 flex items-center justify-center gap-2">
-          <span className="animate-pulse bg-green-400 w-2 h-2 rounded-full inline-block"></span>
-          <span className="text-sm text-slate-400">
-            Flagship Project: CareBridge AI
-          </span>
-        </div>
-
-
-        {/* CTA */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        {/* Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 12, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-4 w-full sm:w-auto px-4 sm:px-0"
+        >
           <a
             href="#projects"
             data-cursor="hover"
-            className="w-full sm:w-auto px-7 py-3 rounded-xl bg-white text-black font-medium
-            hover:scale-105 transition-transform text-center"
+            className="w-full sm:w-auto justify-center group px-7 py-3 rounded-xl bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-all duration-200 shadow-[0_4px_24px_rgba(255,255,255,0.12)] flex items-center gap-2 cursor-pointer"
           >
-            View Projects
+            <span>View Projects</span>
+            <span className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
           </a>
 
           <a
-            href="/resume/Aryan_Resumenew.pdf"
+            href="/resume/Aryan_Pandey_Resume-6.pdf"
             target="_blank"
+            rel="noopener noreferrer"
             data-cursor="hover"
-            className="w-full sm:w-auto px-7 py-3 rounded-xl border border-white/20 text-white
-            hover:bg-white/10 transition text-center"
+            className="w-full sm:w-auto justify-center group px-7 py-3 rounded-xl bg-white/[0.04] border border-white/12 text-white/90 text-sm font-medium hover:bg-white/10 hover:border-white/25 transition-all duration-200 flex items-center gap-2 cursor-pointer"
           >
-            View / Print Resume
+            <span>Resume</span>
+            <span className="text-zinc-400 group-hover:text-white transition-colors duration-200">↗</span>
           </a>
-        </div>
+        </motion.div>
       </motion.div>
 
-      {/* ===== Scroll Indicator ===== */}
+      {/* ── Bottom Section Cue (01 / ABOUT) ── */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2
-        text-slate-400 text-xs tracking-widest"
-        animate={{ opacity: [0.4, 1, 0.4] }}
-        transition={{ duration: 2.5, repeat: Infinity }}
+        style={{ opacity: exitOpacity }}
+        className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12 pb-8 flex items-center justify-between pointer-events-none"
       >
-        SCROLL
+        <span className="text-[11px] font-mono tracking-[0.25em] text-zinc-600 uppercase">
+          01 / INTRO
+        </span>
+
+        {/* Subtle scroll cue */}
+        <a
+          href="#about"
+          className="pointer-events-auto flex flex-col items-center gap-1.5 text-zinc-500 hover:text-white transition-colors"
+        >
+          <span className="text-[10px] font-mono tracking-[0.2em] uppercase">EXPLORE</span>
+          <motion.div
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="w-px h-6 bg-gradient-to-b from-zinc-500 to-transparent"
+          />
+        </a>
+
+        <div className="w-16 hidden sm:block" />
       </motion.div>
     </section>
   );

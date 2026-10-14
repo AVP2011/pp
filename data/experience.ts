@@ -16,6 +16,22 @@ export const experience: ExperienceItem[] = [
     type: "hackathon",
   },
   {
+    role: "SIH 2026 Internal Hackathon – 2nd Runner-Up",
+    company: "Smart India Hackathon",
+    duration: "2026",
+    description:
+      "Awarded 2nd Runner-Up for solving an ISRO problem statement. Built AstraGuard, a physics-informed semiconductor prognostics and anomaly detection platform using FastAPI, XGBoost, and SHAP.",
+    type: "hackathon",
+  },
+  {
+    role: "Web Development Intern",
+    company: "InAmigos Foundation (IAF)",
+    duration: "AUG 2026",
+    description:
+      "Built and maintained responsive web features as part of a collaborative remote team. Integrated REST APIs and incorporated AI-driven functionality to bridge frontend interfaces with backend services.",
+    type: "job",
+  },
+  {
     role: "Web Development Intern",
     company: "NullClass",
     duration: "OCT 2025 - NOV 2025",

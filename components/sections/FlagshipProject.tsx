@@ -30,13 +30,6 @@ export default function FlagshipProject() {
     },
   ];
 
-  const metrics = [
-    { label: "Policy Clauses Indexed", value: "1500+" },
-    { label: "Retrieval Latency", value: "<400ms" },
-    { label: "OCR Accuracy", value: "94%" },
-    { label: "Validation Rules", value: "150+" },
-  ];
-
   return (
     <section id="flagship" className="relative py-24 px-6 bg-black border-t border-white/5">
       <div className="max-w-6xl mx-auto">
@@ -142,12 +135,6 @@ export default function FlagshipProject() {
           viewport={{ once: true }}
           className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-4"
         >
-          {metrics.map((m, i) => (
-            <div key={i} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
-              <div className="text-2xl font-bold text-indigo-400">{m.value}</div>
-              <div className="text-xs text-slate-500 mt-1 uppercase tracking-widest">{m.label}</div>
-            </div>
-          ))}
         </motion.div>
 
         {/* ===== Engineering Decisions ===== */}

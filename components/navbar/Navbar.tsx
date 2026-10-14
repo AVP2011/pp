@@ -6,11 +6,10 @@ import { motion, AnimatePresence } from "motion/react";
 const links = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
-  { label: "Flagship", href: "#flagship" },
   { label: "Projects", href: "#projects" },
-  { label: "Background", href: "#experience" },
-  { label: "Open Source", href: "#opensource" },
-  { label: "Resume", href: "/resume" },
+  { label: "Philosophy", href: "#philosophy" },
+  { label: "Technologies", href: "#technologies" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 

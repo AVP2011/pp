@@ -41,17 +41,17 @@ export default function FloatingTech() {
           {/* ORBIT RADIUS */}
           <motion.div
             animate={{ x: tech.radius }}
-            transition={{ duration: 0 }} // static offset
+            transition={{ duration: 0 }}
           >
             {/* WOBBLE */}
             <motion.div
-              animate={{ y: [0, -12, 0, 12, 0] }}
+              animate={{ y: [0, -10, 0, 10, 0] }}
               transition={{
                 duration: 10 + (i % 5),
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="opacity-[0.24] grayscale"
+              className="opacity-[0.1] grayscale"
             >
               <Image
                 src={tech.src}
@@ -59,19 +59,11 @@ export default function FloatingTech() {
                 width={tech.size}
                 height={tech.size}
                 draggable={false}
-                className="drop-shadow-[0_0_14px_rgba(255,255,255,0.12)]"
               />
             </motion.div>
           </motion.div>
         </motion.div>
       ))}
-
-      {/* Devil red edge lights */}
-      <div className="absolute inset-0">
-        <div className="absolute left-0 top-1/4 h-[300px] w-[120px] bg-red-600/10 blur-[140px]" />
-        <div className="absolute right-0 top-1/3 h-[320px] w-[140px] bg-red-600/12 blur-[160px]" />
-        <div className="absolute bottom-0 left-1/3 h-[180px] w-[320px] bg-red-600/8 blur-[140px]" />
-      </div>
     </div>
   );
 }
