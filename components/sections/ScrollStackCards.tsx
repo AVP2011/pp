@@ -9,7 +9,7 @@ const PHILOSOPHY_PRINCIPLES = [
     tag: "Reliability First",
     title: "Build for the 99th Percentile Edge Case.",
     description:
-      "Great systems don't just handle happy paths — they are engineered for the worst possible inputs, degraded dependencies, and unpredictable human interactions. Every architecture decision starts with: 'What breaks this under load?'",
+      "Great systems don't just handle happy paths they are engineered for the worst possible inputs, degraded dependencies, and unpredictable human interactions. Every architecture decision starts with: 'What breaks this under load?'",
     icon: (
       <svg className="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
@@ -33,7 +33,7 @@ const PHILOSOPHY_PRINCIPLES = [
     tag: "Backend Excellence",
     title: "The Schema is the Contract.",
     description:
-      "Poor data modelling creates tech debt that compounds exponentially. Schemas must be designed before writing queries — understanding access patterns, index selectivity, cardinality, and transaction boundaries before the first migration.",
+      "Poor data modelling creates tech debt that compounds exponentially. Schemas must be designed before writing queries, understanding access patterns, index selectivity, cardinality, and transaction boundaries before the first migration.",
     icon: (
       <svg className="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
