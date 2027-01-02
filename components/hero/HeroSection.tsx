@@ -180,7 +180,7 @@ export default function HeroSection() {
           </a>
 
           <a
-            href="/resume/Aryan_Pandey_Resume-6.pdf"
+            href="/resume/Aryan_Pandey.pdf"
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="hover"
